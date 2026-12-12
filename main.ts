@@ -2,9 +2,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LETTER =
-  "Hey. First losses feel like a door on your hand: loud, personal, expensive. " +
-  "I've been there. Skip the shame, keep the rule: only risk what you can lose calmly. " +
-  "Bruised, not broken. Go again, slower.";
+  "Hey. It stings. You didn't lose money - you paid tuition, the expensive kind. " +
+  "One rule: never risk what you can watch burn and still sleep. " +
+  "The rest is noise. You're not dumb, just early. Go again.";
 
 const outPath = process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt";
 
@@ -14,4 +14,6 @@ if (LETTER.length < 1 || LETTER.length > 199) {
 
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, LETTER, "utf8");
+
 console.log(`wrote ${LETTER.length} characters to ${outPath}`);
+console.log(LETTER);
